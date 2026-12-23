@@ -25,3 +25,8 @@ def compare_groups(rows, cat_field, num_field, group_a, group_b):
     a = sum(float(r[num_field]) for r in rows if r[cat_field] == group_a)
     b = sum(float(r[num_field]) for r in rows if r[cat_field] == group_b)
     return {group_a: a, group_b: b}
+
+def derived_average(rows):
+    # пример: средняя выручка = price * quantity
+    values = [float(r["price"]) * float(r["quantity"]) for r in rows]
+    return sum(values) / len(values)
