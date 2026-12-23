@@ -23,22 +23,18 @@ def numpy_part(rows):
     mask = (sales > sales.mean()) & (sales < sales.max())
     print("между средним и максимумом:", sales[mask].shape[0])
 
-
     col_sales = table[:, 0]
     col_temp = table[:, 1]
     print("mean sales:", col_sales.mean())
     print("mean temp:", col_temp.mean())
 
-
     sales_per_temp = col_sales / col_temp
     print("mean sales/temp:", sales_per_temp.mean())
 
-
-    z = (sales - sales.mean()) / sales.std()
-    print("z-score first 5:", z[:5])
-    print("|z| > 1:", len(z[np.abs(z) > 1]))
-
-
+    stores = np.array([r["Store"] for r in rows])
+    uniq, counts = np.unique(stores, return_counts=True)
+    print("уникальных магазинов:", len(uniq))
+    print("топ-3 по частоте:", uniq[np.argsort(counts)[-3:]], counts[np.argsort(counts)[-3:]])
 
     group_a = sales[stores == uniq[0]]
     group_b = sales[stores == uniq[1]]

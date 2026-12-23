@@ -1,6 +1,7 @@
-import matplotlib as plt
+import os
+import matplotlib.pyplot as plt
 from load_data import load_csv
-from analysis import sales_by_month, sales_by_store, month_key
+from analysis import sales_by_store, by_month
 
 
 def make_charts(rows):
