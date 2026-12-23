@@ -20,3 +20,8 @@ def by_month(rows, date_field, num_field):
         month = r[date_field][:7]  # если формат YYYY-MM-DD
         totals[month] = totals.get(month, 0) + float(r[num_field])
     return totals
+
+def compare_groups(rows, cat_field, num_field, group_a, group_b):
+    a = sum(float(r[num_field]) for r in rows if r[cat_field] == group_a)
+    b = sum(float(r[num_field]) for r in rows if r[cat_field] == group_b)
+    return {group_a: a, group_b: b}
