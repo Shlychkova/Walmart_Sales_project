@@ -17,7 +17,7 @@ def top_category(rows, cat_field, num_field):
 def by_month(rows, date_field, num_field):
     totals = {}
     for r in rows:
-        month = r[date_field][:7]  # если формат YYYY-MM-DD
+        month = r[date_field][:7] 
         totals[month] = totals.get(month, 0) + float(r[num_field])
     return totals
 
@@ -27,6 +27,5 @@ def compare_groups(rows, cat_field, num_field, group_a, group_b):
     return {group_a: a, group_b: b}
 
 def derived_average(rows):
-    # пример: средняя выручка = price * quantity
     values = [float(r["price"]) * float(r["quantity"]) for r in rows]
     return sum(values) / len(values)
