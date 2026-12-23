@@ -4,9 +4,11 @@ from analysis import sales_by_month, sales_by_store, month_key
 
 
 def make_charts(rows):
-    by_month = sales_by_month(rows)
-    months = sorted(by_month)
-    vals = [by_month[m] for m in months]
+    os.makedirs("charts", exist_ok=True)   
+
+    by_m = by_month(rows, "Date", "Weekly_Sales")
+    months = sorted(by_m)
+    vals = [by_m[m] for m in months]
     fig, ax = plt.subplots()
     ax.plot(months, vals, marker="o")
     ax.set_title("Продажи по месяцам")
@@ -22,7 +24,7 @@ def make_charts(rows):
     values = [v for _, v in top]
     fig, ax = plt.subplots()
     ax.bar(names, values)
-    ax.set_ylim(bottom=0) 
+    ax.set_ylim(bottom=0)
     ax.set_title("Топ-10 магазинов по продажам")
     ax.set_xlabel("Магазин")
     ax.set_ylabel("Продажи")

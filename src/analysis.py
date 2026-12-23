@@ -1,5 +1,11 @@
 from load_data import load_csv
 
+def sales_by_store(rows):
+    totals = {}
+    for r in rows:
+        store = r["Store"]
+        totals[store] = totals.get(store, 0) + float(r["Weekly_Sales"])
+    return totals
 
 def count_rows(rows):
     return len(rows)
