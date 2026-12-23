@@ -19,7 +19,6 @@ def top_category(rows, cat_field, num_field):
 
 
 def by_month(rows, date_field, num_field):
-    # дата в файле в формате DD-MM-YYYY
     totals = {}
     for r in rows:
         day, month, year = r[date_field].split("-")
@@ -35,6 +34,7 @@ def compare_groups(rows, cat_field, num_field, group_a, group_b):
 
 
 def holiday_share(rows):
+
     total = total_sum(rows, "Weekly_Sales")
     holiday = sum(
         float(r["Weekly_Sales"]) for r in rows if r["Holiday_Flag"] == "1"
@@ -70,5 +70,5 @@ def write_answers(path, rows):
 
 
 if __name__ == "__main__":
-    data = load_csv("data/source.csv")
+    data = load_csv("data/Walmart_Sales.csv")
     write_answers("results/answers.txt", data)

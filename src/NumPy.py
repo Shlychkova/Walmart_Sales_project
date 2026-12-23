@@ -55,5 +55,5 @@ def numpy_part(rows):
 
 
 if __name__ == "__main__":
-    data = load_csv("data/source.csv")
+    data = load_csv("data/Walmart_Sales.csv")
     numpy_part(data)
